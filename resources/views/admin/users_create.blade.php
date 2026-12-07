@@ -63,7 +63,7 @@
             {{-- Role --}}
             <div class="uf-section">
                 <div class="uf-section-label">Role</div>
-                @php $oldRoles = old('role_names', ['student']); @endphp
+                @php $oldRoles = old('role_names', []); @endphp
                 <div class="role-pills">
                     @foreach($roles as $role)
                     <div class="role-pill">

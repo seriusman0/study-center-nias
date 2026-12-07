@@ -326,13 +326,16 @@ class AdminController extends Controller
             'password'  => 'nullable|string|min:5',
             'avatar'    => 'nullable|image|mimes:jpg,jpeg,png,webp|max:10240',
             'cabang_id' => 'nullable|exists:cabangs,id',
-            'role_names'   => 'nullable|array',
+            'role_names'   => $user ? 'nullable|array' : 'required|array|min:1',
             'role_names.*' => 'exists:roles,name',
         ];
         if ($user) {
             $rules['username'] = ['required', 'string', 'max:50', 'regex:/^[a-z0-9\-]+$/', Rule::unique('users', 'username')->ignore($user->id)];
         }
-        return $request->validate($rules);
+        return $request->validate($rules, [
+            'role_names.required' => 'Pilih minimal satu role untuk pengguna baru.',
+            'role_names.min'      => 'Pilih minimal satu role untuk pengguna baru.',
+        ]);
     }
 
     private function validateProfileData(Request $request, array $roleNames): array
