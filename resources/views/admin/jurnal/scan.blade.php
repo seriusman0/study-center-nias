@@ -76,7 +76,7 @@
         <div class="card-body scan-body">
             <div class="scanning-state text-center py-3">
                 <div class="spinner-border spinner-border-sm text-primary mr-2"></div>
-                <span class="text-muted small">Claude sedang membaca foto...</span>
+                <span class="text-muted small">AI sedang membaca foto...</span>
             </div>
             <div class="result-state" style="display:none">
                 {{-- Nama siswa --}}

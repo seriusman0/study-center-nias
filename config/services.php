@@ -38,6 +38,19 @@ return [
         'key' => env('ANTHROPIC_API_KEY'),
     ],
 
+    'jurnal_scan' => [
+        'base_url' => env('JURNAL_SCAN_BASE_URL', 'http://172.21.0.1:20129/v1'),
+        'api_key'  => env('JURNAL_SCAN_API_KEY'),
+        'models'   => array_values(array_filter(array_map(
+            'trim',
+            explode(',', (string) env(
+                'JURNAL_SCAN_MODELS',
+                'oc/deepseek-v4.1-flash-free,oc/nemotron-3.5-super-vl-free,oc/mimo-v2.6-flash-free,openrouter/nvidia/nemotron-3.5-super-vl:free,openrouter/inclusionai/ling-3.2-flash:free,openrouter/nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free'
+            ))
+        ))),
+        'timeout'  => (int) env('JURNAL_SCAN_TIMEOUT', 55),
+    ],
+
     'slack' => [
         'notifications' => [
             'bot_user_oauth_token' => env('SLACK_BOT_USER_OAUTH_TOKEN'),
