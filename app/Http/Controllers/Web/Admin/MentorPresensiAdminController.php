@@ -155,6 +155,10 @@ class MentorPresensiAdminController extends Controller
             $base->where('cabang_id', $request->cabang_id);
         }
 
+        if ($request->filled('mentor_id')) {
+            $base->where('mentor_id', $request->mentor_id);
+        }
+
         $perMentor = (clone $base)
             ->selectRaw('mentor_id,
                 COUNT(*) as sesi,
